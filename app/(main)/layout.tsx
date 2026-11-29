@@ -1,18 +1,12 @@
-import { Footer } from "@/components/nav/footer";
-import { Topnav } from "@/components/nav/top-nav";
+import { Footer } from "@/components/footer";
+import { Topbar } from "@/components/topbar";
 
-interface Props {
-  children: React.ReactNode;
-}
-
-function MainLayout({ children }: Props) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <>
-      <Topnav />
-      {children}
+    <div className="flex min-h-svh flex-col">
+      <Topbar />
+      <div className="flex-1">{children}</div>
       <Footer />
-    </>
+    </div>
   );
 }
-
-export default MainLayout;

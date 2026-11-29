@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./github-grass.module.css";
 
 type ContributionLevel =
   | "NONE"
@@ -36,7 +37,8 @@ const URL = "https://github-grass.up.railway.app/grass/mrbonk97";
 
 async function getGithubGrass(): Promise<GithubGrassResponse | null> {
   try {
-    const res = await fetch(URL);
+    // Static export embeds this response in the page at build time.
+    const res = await fetch(URL, { signal: AbortSignal.timeout(10000) });
 
     if (!res.ok) {
       throw new Error(`GitHub 잔디 요청 실패: ${res.status}`);
@@ -72,8 +74,8 @@ export async function GithubGrass() {
         <header>
           <h2 className="text-2xl font-semibold">GitHub 잔디</h2>
         </header>
-        <div className="mt-4 p-8 rounded text-custom-4 bg-custom-2">
-          <p className="text-sm">GitHub 기여 내역을 불러오지 못했습니다.</p>
+        <div className="mt-4 p-8 rounded bg-custom-200 text-custom-400">
+          <p>GitHub 기여 내역을 불러오지 못했습니다.</p>
         </div>
       </section>
     );
@@ -91,36 +93,36 @@ export async function GithubGrass() {
           href={grass.profileUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-2 text-sm text-muted-foreground"
+          className="mt-2 inline-block text-muted-foreground hover:underline"
         >
           @{grass.username}
         </Link>
       </header>
 
-      <div className="mt-4 p-4 md:p-8 rounded bg-custom-2 text-custom-4">
+      <div className="mt-4 p-4 md:p-8 rounded border bg-custom-200 text-custom-400">
         <header>
-          <p className="text-sm">지난 1년간 기여</p>
+          <p>지난 1년간 기여</p>
 
           <p className="mt-2 text-4xl font-semibold tracking-tight">
             {contributionCount}
-            <span className="ml-2 text-base font-normal">회</span>
+            <span className="ml-2 text-lg font-normal">회</span>
           </p>
 
-          <p className="mt-2 text-sm">
+          <p className="mt-2">
             {formatDate(grass.from)} – {formatDate(grass.to)}
           </p>
         </header>
 
-        <div className="mt-8 mx-auto lg:w-fit">
-          <div className="overflow-x-auto pb-4">
-            <div className="flex min-w-max gap-1">
+        <div className="mt-8 min-w-0">
+          <div tabIndex={0} className={`pb-4 overflow-x-auto ${styles.scrollbar}`}>
+            <div className="flex min-w-max gap-2">
               {grass.weeks.map((week) => {
                 const daysByWeekday = new Map(
                   week.contributionDays.map((day) => [day.weekday, day]),
                 );
 
                 return (
-                  <div key={week.firstDay} className="grid grid-rows-7 gap-1">
+                  <div key={week.firstDay} className="grid grid-rows-7 gap-2">
                     {Array.from({ length: 7 }, (_, weekday) => {
                       const day = daysByWeekday.get(weekday);
 
@@ -128,7 +130,7 @@ export async function GithubGrass() {
                         return (
                           <div
                             key={`${week.firstDay}-${weekday}`}
-                            className="size-[11px]"
+                            className="size-2"
                           />
                         );
                       }
@@ -137,12 +139,15 @@ export async function GithubGrass() {
                         <div
                           key={day.date}
                           title={`${day.date}: ${day.contributionCount}회 기여`}
-                          aria-label={`${day.date}, ${day.contributionCount}회 기여`}
-                          className="size-[11px] rounded-[2px] ring-1 ring-black/5 transition-transform hover:scale-125"
+                          className="relative size-2 rounded-xs transition-transform hover:scale-125"
                           style={{
                             backgroundColor: day.color,
                           }}
-                        />
+                        >
+                          <span className="sr-only">
+                            {day.date}, {day.contributionCount}회 기여
+                          </span>
+                        </div>
                       );
                     })}
                   </div>

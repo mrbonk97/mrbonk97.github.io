@@ -3,12 +3,10 @@ import Link from "next/link";
 const externalLinks = [
   {
     name: "GitHub",
-    description: "프로젝트와 오픈소스 활동",
     href: "https://github.com/mrbonk97",
   },
   {
     name: "Instagram",
-    description: "일상과 관심사 기록",
     href: "https://www.instagram.com/mrbonk97",
   },
 ];
@@ -25,13 +23,10 @@ export function OtherLinks() {
               href={link.href}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${link.name} 새 창에서 열기`}
-              className="block p-4 md:p-8 rounded border transition-colors duration-150 hover:bg-secondary"
+              className="block p-4 md:p-8 rounded bg-secondary transition-colors duration-150 hover:bg-secondary/80"
             >
-              <h4 className="text-2xl font-semibold">{link.name}</h4>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {link.description}
-              </p>
+              <h3 className="text-2xl font-semibold">{link.name}</h3>
+              <span className="sr-only">새 창에서 열기</span>
             </Link>
           </li>
         ))}

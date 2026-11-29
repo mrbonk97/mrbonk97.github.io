@@ -11,6 +11,7 @@ import { useEffect, useRef } from "react";
 
 export default function BlogHeader() {
   const reduceMotion = useReducedMotion();
+  const reduceMotionRef = useRef(reduceMotion);
 
   const fieldRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -35,6 +36,14 @@ export default function BlogHeader() {
 
     if (!field || !image) return;
 
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => {
+      reduceMotionRef.current = motionPreference.matches;
+    };
+
+    updateMotionPreference();
+    motionPreference.addEventListener("change", updateMotionPreference);
+
     const updateBounds = () => {
       const maxX = Math.max(0, field.clientWidth - image.offsetWidth);
       const maxY = Math.max(0, field.clientHeight - image.offsetHeight);
@@ -57,11 +66,12 @@ export default function BlogHeader() {
 
     return () => {
       resizeObserver.disconnect();
+      motionPreference.removeEventListener("change", updateMotionPreference);
     };
   }, [x, y]);
 
   useAnimationFrame((_, delta) => {
-    if (reduceMotion) return;
+    if (reduceMotionRef.current || document.hidden) return;
 
     const seconds = Math.min(delta / 1000, 0.05);
     const velocity = velocityRef.current;
@@ -103,9 +113,9 @@ export default function BlogHeader() {
   return (
     <header
       ref={fieldRef}
-      className="relative mt-4 p-8 min-h-96 overflow-hidden rounded bg-custom-2"
+      className="relative mt-4 p-8 h-64 overflow-hidden rounded bg-custom-200"
     >
-      <h1 className="relative z-10 text-2xl font-bold tracking-wider text-custom-4 md:text-4xl">
+      <h1 className="relative z-10 text-2xl md:text-4xl font-bold tracking-wider text-custom-400">
         블로그
       </h1>
 
@@ -129,16 +139,17 @@ export default function BlogHeader() {
           stiffness: 180,
           damping: 16,
         }}
-        className="absolute left-0 top-0 cursor-pointer"
+        className="absolute top-0 left-0"
       >
         <Image
-          src="/images/surreal-orange.png"
+          src="/surreal-orange.png"
           alt="블로그 대표 이미지"
           width={640}
           height={640}
-          priority
+          sizes="128px"
+          preload
           draggable={false}
-          className="h-32 w-32 md:h-48 md:w-48  select-none object-contain drop-shadow-2xl"
+          className="h-32 w-32 select-none object-contain drop-shadow-2xl"
         />
       </motion.div>
     </header>
