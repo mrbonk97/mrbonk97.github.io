@@ -35,7 +35,7 @@ export default function Page() {
         </ArticleSection>
 
         <ArticleSection title="문제 해결">
-          <h3 className="text-2xl font-semibold">
+          <h3 className="text-2xl font-bold">
             다양한 설문 상태 조합의 권한 처리
           </h3>
           <p className="mt-4">

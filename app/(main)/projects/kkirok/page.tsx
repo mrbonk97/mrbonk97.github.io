@@ -1,3 +1,4 @@
+import { Code } from "@/components/Code";
 import { ProjectHeader } from "@/components/projects/project-header";
 import { ProjectScreenshots } from "@/components/projects/project-screenshots";
 import { ArticleSection } from "@/components/article/article-section";
@@ -79,7 +80,7 @@ export default function Page() {
 
         <ArticleSection title="문제 해결">
           <section>
-            <h3 className="text-2xl font-semibold">
+            <h3 className="text-2xl font-bold">
               Outbox로 탈퇴 요청과 실제 삭제 작업 분리
             </h3>
             <p className="mt-4">
@@ -92,7 +93,7 @@ export default function Page() {
               탈퇴 요청을 받으면 회원 상태를 <StatusLabel status="IDLE" />
               에서 <StatusLabel status="DELETING" />
               으로 변경하고, Outbox 테이블에 삭제 작업을 기록했습니다. 두 변경을{" "}
-              <code>@Transactional</code>로 묶어 함께 커밋하고, 사용자에게는
+              <Code>@Transactional</Code>로 묶어 함께 커밋하고, 사용자에게는
               커밋 후 즉시 응답하도록 했습니다.
             </p>
 
@@ -132,7 +133,7 @@ export default function Page() {
           </section>
 
           <section className="mt-16">
-            <h3 className="text-2xl font-semibold">
+            <h3 className="text-2xl font-bold">
               네트워크 없이도 기록을 조회하고 편집하는 동기화 구조
             </h3>
             <p className="mt-4">
@@ -193,7 +194,7 @@ export default function Page() {
           </section>
 
           <section className="mt-16">
-            <h3 className="text-2xl font-semibold">
+            <h3 className="text-2xl font-bold">
               동기화 응답을 기다리는 동안 발생한 수정 보호
             </h3>
             <p className="mt-4">
@@ -203,8 +204,8 @@ export default function Page() {
               않은 최신 변경이 동기화 대상에서 빠질 수 있었습니다.
             </p>
             <p className="mt-4">
-              Push 요청 시점의 <code>updatedAt</code>과 서버 응답 시점의 로컬{" "}
-              <code>updatedAt</code>을 비교하는 낙관적 동시성 제어를
+              Push 요청 시점의 <Code>updatedAt</Code>과 서버 응답 시점의 로컬{" "}
+              <Code>updatedAt</Code>을 비교하는 낙관적 동시성 제어를
               적용했습니다. 비교와 상태 변경은 Room 트랜잭션 안에서 원자적으로
               처리했습니다.
             </p>

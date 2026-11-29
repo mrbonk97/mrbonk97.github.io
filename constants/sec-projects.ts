@@ -8,7 +8,7 @@ export const SEC_PROJECTS: SecProject[] = [
   },
   {
     title: "하나자산신탁 하반기 웹점검",
-    company: "하나금융TI",
+    company: "하나자산신탁",
     duration: "2026.10 - 2026.10",
   },
   {
@@ -18,12 +18,12 @@ export const SEC_PROJECTS: SecProject[] = [
   },
   {
     title: "하나자산운용 인프라 점검",
-    company: "하나금융TI",
+    company: "하나자산운용",
     duration: "2026.10 - 2026.10",
   },
   {
     title: "하나대체투자자산운용 웹 점검",
-    company: "하나금융TI",
+    company: "하나대체투자자산운용",
     duration: "2026.09 - 2026.10",
   },
   {
@@ -33,7 +33,7 @@ export const SEC_PROJECTS: SecProject[] = [
   },
   {
     title: "하나저축은행 클라우드 점검",
-    company: "하나금융TI",
+    company: "하나저축은행",
     duration: "2026.08 - 2026.09",
   },
   {

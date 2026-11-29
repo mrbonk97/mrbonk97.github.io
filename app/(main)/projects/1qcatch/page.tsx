@@ -1,3 +1,4 @@
+import { Code } from "@/components/Code";
 import { ProjectHeader } from "@/components/projects/project-header";
 import { ArticleSection } from "@/components/article/article-section";
 import { MailPerformance } from "@/components/projects/mail-performance";
@@ -43,40 +44,33 @@ export default function Page() {
 
       <ArticleSection title="문제 해결">
         <section>
-          <h3 className="text-2xl font-semibold">
-            15,000명 목록에서 발생한 체크박스 선택 지연
-          </h3>
+          <h3 className="text-2xl font-bold">대규모 리스트의 INP 성능 개선</h3>
           <p className="mt-4">
-            관리자는 수천 명의 훈련 대상자를 하나의 목록에서 확인하고 수정해야
-            했습니다. 대상자가 늘어날수록 체크박스 선택이 화면에 반영되는 시간이
-            길어졌습니다. Chrome DevTools로 측정한 체크박스 반응 시간(INP)은
-            15,000명 기준 5,464ms였습니다.
+            관리자는 한 목록에서 수천 명의 훈련 대상자를 확인하고 정보를
+            수정해야 했습니다. 그런데 대상자가 많아지니 체크박스를 눌러도 체크
+            표시가 한참 뒤에 나타났습니다. Chrome DevTools로 측정해 보니
+            대상자가 15,000명일 때 체크박스 반응 시간(INP)은 5,464ms였습니다.
           </p>
           <p className="mt-4">
-            원인은 목록 전체로 확산되는 리렌더링이었습니다. 한 명의 선택 상태만
-            바뀌어도 선택과 무관한 행까지 다시 렌더링되고 있었습니다. 불필요한
-            리렌더링을 줄이는 메모이제이션과 렌더링할 행 수를 줄이는 가상
-            스크롤을 각각 적용해 비교했습니다.
+            원인을 살펴보니 한 명의 체크박스만 클릭해도 목록 전체가 다시
+            렌더링되고 있었습니다. 이를 개선하기 위해 두 가지 방법을 각각
+            적용하고 반응 시간을 비교했습니다.
           </p>
 
           <dl className="mt-8 space-y-12">
             <div>
-              <dt className="font-semibold">
-                메모이제이션: 전체 목록을 유지하며 리렌더링 축소
-              </dt>
+              <dt className="font-semibold">메모이제이션</dt>
               <dd className="mt-2">
                 <p>
-                  각 행에 <code>React.memo</code>를 적용하고 이벤트 핸들러는{" "}
-                  <code>useCallback</code>으로 함수 참조를 유지했습니다. 선택
+                  각 행에 <Code>React.memo</Code>를 적용하고 이벤트 핸들러는{" "}
+                  <Code>useCallback</Code>으로 함수 참조를 유지했습니다. 선택
                   상태가 바뀌지 않은 행의 리렌더링을 줄이면서 전체 목록의 DOM
                   구조를 유지했습니다. 15,000명 기준 INP는 176ms로 줄었습니다.
                 </p>
               </dd>
             </div>
             <div>
-              <dt className="font-semibold">
-                가상 스크롤: 화면에 보이는 범위로 렌더링 제한
-              </dt>
+              <dt className="font-semibold">가상 스크롤</dt>
               <dd className="mt-2">
                 <p>
                   TanStack Virtual을 적용해 전체 목록 대신 화면에 보이는 행을
@@ -91,7 +85,7 @@ export default function Page() {
         </section>
 
         <section className="mt-16">
-          <h3 className="text-2xl font-semibold">
+          <h3 className="text-2xl font-bold">
             검색과 복사 작업을 유지하기 위해 메모이제이션 채택
           </h3>
           <p className="mt-4">

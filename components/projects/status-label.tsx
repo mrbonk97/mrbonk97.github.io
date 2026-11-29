@@ -1,3 +1,5 @@
+import { Code } from "@/components/Code";
+
 const statusColors = {
   IDLE: "text-muted-foreground",
   PENDING: "text-custom-200",
@@ -12,6 +14,6 @@ const statusColors = {
 
 export function StatusLabel({ status }: { status: keyof typeof statusColors }) {
   return (
-    <code className={`font-medium ${statusColors[status]}`}>{status}</code>
+    <Code className={`font-medium ${statusColors[status]}`}>{status}</Code>
   );
 }
