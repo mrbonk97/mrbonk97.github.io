@@ -49,7 +49,7 @@ async function moveColumns(cover: HTMLDivElement, from: number, to: number) {
 
 export function CurtainNavigation({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/+$/, "") || "/";
   const [initiallyCovered] = useState(() => pathname === "/projects");
   const coverRef = useRef<HTMLDivElement>(null);
   const navigationRef = useRef<Navigation | null>(null);
@@ -79,7 +79,8 @@ export function CurtainNavigation({ children }: { children: ReactNode }) {
   const navigate = useCallback((href: string) => {
     if (navigationRef.current) return;
     const cover = coverRef.current;
-    if (!cover || href === pathname || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const targetPathname = href.replace(/\/+$/, "") || "/";
+    if (!cover || targetPathname === pathname || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       router.push(href);
       return;
     }

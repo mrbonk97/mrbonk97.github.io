@@ -1,7 +1,4 @@
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import styles from "./github-grass.module.css";
 
 type ContributionLevel =
@@ -39,9 +36,8 @@ interface GithubGrassResponse {
 const URL = "https://github-grass.up.railway.app/grass/mrbonk97";
 
 async function getGithubGrass(): Promise<GithubGrassResponse | null> {
-  "use cache";
-
   try {
+    // Static export embeds this response in the page at build time.
     const res = await fetch(URL, { signal: AbortSignal.timeout(10000) });
 
     if (!res.ok) {
@@ -54,11 +50,9 @@ async function getGithubGrass(): Promise<GithubGrassResponse | null> {
       throw new Error("잘못된 GitHub 잔디 응답입니다.");
     }
 
-    cacheLife("hours");
     return data;
   } catch (error) {
     console.error(error);
-    cacheLife("minutes");
     return null;
   }
 }
