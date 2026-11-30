@@ -36,11 +36,6 @@ export function ProjectScreenshots({
                 alt={alt}
                 width={width}
                 height={height}
-                sizes={
-                  portrait
-                    ? "(min-width: 768px) 251px, (min-width: 640px) calc(40vw - 56.4px), calc(80vw - 62.8px)"
-                    : "(min-width: 768px) 552px, calc(80vw - 62.8px)"
-                }
                 draggable={false}
                 className="h-auto w-full rounded"
               />

@@ -12,7 +12,6 @@
   --color-custom-300: var(--custom-300);
   --color-custom-400: var(--custom-400);
   --font-sans: var(--font-pretendard);
-  --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-pretendard);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -137,8 +136,13 @@
   html {
     @apply font-sans;
   }
+
+  pre,
+  pre * {
+    white-space: pre;
+  }
 }
 
 p {
-  line-height: 1.5;
+  line-height: 1.625;
 }

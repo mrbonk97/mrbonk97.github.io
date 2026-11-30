@@ -1,4 +1,4 @@
-import { Code } from "@/components/Code";
+import { Code } from "@/components/code";
 
 const statusColors = {
   IDLE: "text-muted-foreground",

@@ -1,4 +1,4 @@
-import { Code } from "@/components/Code";
+import { Code } from "@/components/code";
 import { ProjectHeader } from "@/components/projects/project-header";
 import { ProjectScreenshots } from "@/components/projects/project-screenshots";
 import { ArticleSection } from "@/components/article/article-section";
@@ -15,9 +15,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "끼록 | mrbonk97",
-  description:
-    "끼니와 일상을 기록하는 안드로이드 앱 끼록의 1인 개발 기록. Outbox 기반 회원 탈퇴와 RoomDB 중심의 오프라인 동기화를 구현했습니다.",
+  title: "끼록",
 };
 
 const screenshots = [
@@ -119,9 +117,10 @@ export default function Page() {
                 <dt className="font-semibold">중복 실행에도 안전한 삭제</dt>
                 <dd className="mt-2">
                   <p>
-                    이미 삭제된 대상은 성공으로 간주했습니다. 최종 삭제 Job은 앞선
-                    두 Job이 테이블에 남아 있지 않을 때만 실행해 외부 데이터
-                    삭제가 완료되기 전에 회원 데이터가 사라지지 않도록 했습니다.
+                    이미 삭제된 대상은 성공으로 간주했습니다. 최종 삭제 Job은
+                    앞선 두 Job이 테이블에 남아 있지 않을 때만 실행해 외부
+                    데이터 삭제가 완료되기 전에 회원 데이터가 사라지지 않도록
+                    했습니다.
                   </p>
                 </dd>
               </div>

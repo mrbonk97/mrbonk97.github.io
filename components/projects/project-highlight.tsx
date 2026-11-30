@@ -1,43 +1,13 @@
 "use client";
 
-import { usePageReveal } from "@/components/curtain-navigation";
-import { DEV_PROJECTS } from "@/constants/dev-project";
+import type { DevProject } from "@/types";
 import { ChevronRight } from "lucide-react";
-import {
-  motion,
-  useAnimationControls,
-  useInView,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 
-export function ProjectHighlight() {
-  const project = DEV_PROJECTS.find((p) => p.id == "oss")!;
-  const ref = useRef<HTMLElement>(null);
-  const controls = useAnimationControls();
-  const inView = useInView(ref, { once: true, amount: 0.2 });
+export function ProjectHighlight({ project }: { project: DevProject }) {
   const reduceMotion = useReducedMotion();
-  const waitForReveal = usePageReveal();
-
-  useEffect(() => {
-    if (reduceMotion) {
-      controls.set("visible");
-      return;
-    }
-    if (!inView) return;
-
-    let cancelled = false;
-    void waitForReveal().then(() => {
-      if (!cancelled) void controls.start("visible");
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [controls, inView, reduceMotion, waitForReveal]);
 
   const panelVariants: Variants = {
     hidden: { opacity: 0, y: 16 },
@@ -46,7 +16,7 @@ export function ProjectHighlight() {
       y: 0,
       transition: {
         duration: reduceMotion ? 0 : 0.4,
-        delay: reduceMotion ? 0 : index * 0.12,
+        delay: reduceMotion ? 0 : 0.2 + index * 0.12,
         ease: "easeOut",
       },
     }),
@@ -54,9 +24,9 @@ export function ProjectHighlight() {
 
   return (
     <motion.article
-      ref={ref}
       initial={reduceMotion ? false : "hidden"}
-      animate={controls}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
     >
       <Link
         href={`/projects/${project.id}`}
@@ -70,14 +40,16 @@ export function ProjectHighlight() {
           <Image
             src={project.imgUrl}
             alt=""
-            fill
-            sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
+            width={1080}
+            height={1080}
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-          <p className="relative px-4 py-2 w-fit rounded bg-custom-100 text-custom-400">
+          <p className="relative px-4 py-2 w-fit rounded bg-secondary text-secondary-foreground">
             {project.tag}
           </p>
-          <h3 className="relative mt-8 px-4 py-2 max-w-sm rounded bg-custom-100 text-2xl font-medium text-custom-400">
+          <h3 className="relative mt-8 px-4 py-2 max-w-sm rounded bg-secondary text-secondary-foreground text-2xl font-medium">
             {project.title}
           </h3>
         </motion.div>
@@ -105,10 +77,11 @@ export function ProjectHighlight() {
             <Image
               src="/surreal-orange.png"
               alt=""
-              fill
-              sizes="(min-width: 1280px) 352px, (min-width: 1024px) 30vw, 50vw"
+              width={1080}
+              height={1080}
+              loading="eager"
               draggable={false}
-              className="p-4 lg:p-8 object-contain"
+              className="absolute inset-0 p-4 lg:p-8 h-full w-full object-contain"
             />
           </motion.div>
 

@@ -10,7 +10,7 @@ export const BASIC_SHAPES = [
 ] as const;
 
 export type ShapeColor = 100 | 300 | 400;
-export type ShapeLink = {
+type ShapeLink = {
   label: string;
   href: "/projects" | "/blog" | "/about-me";
 };
@@ -77,4 +77,3 @@ export const FALLING_SHAPES: readonly FallingShape[] = [
 ];
 
 export const SHAPE_COUNT = FALLING_SHAPES.length;
-export const SHAPE_LINKS = FALLING_SHAPES.flatMap(({ link }) => link ? [link] : []);

@@ -29,8 +29,6 @@ const STACK_LOGOS: Record<string, StackLogo> = {
   firebase: { src: "/icons/firebase.svg" },
   cloudflarer2: { src: "/icons/cloudflarer2.svg" },
   cloudflareworker: { src: "/icons/cloudflareworkers.svg" },
-  cloudflareworkers: { src: "/icons/cloudflareworkers.svg" },
-  vercel: { src: "/icons/vercel.svg" },
   railway: {
     src: "/icons/railway_black.svg",
   },

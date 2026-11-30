@@ -3,7 +3,7 @@ import { BASIC_SHAPES, FALLING_SHAPES, type FallingShape, type ShapeColor } from
 
 export const SHAPE_CORNER_RADIUS = 4;
 
-export function shapeSize(width: number, height: number) {
+function shapeSize(width: number, height: number) {
   return Math.max(32, Math.floor(Math.min(width / 8, height / 6, 192) / 8) * 8);
 }
 

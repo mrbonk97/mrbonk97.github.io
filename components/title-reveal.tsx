@@ -1,10 +1,22 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import styles from "./landing/title.module.css";
 
 export function TitleReveal({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div className="overflow-hidden">
-      <div className={styles.reveal}>{children}</div>
-    </div>
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        delay: reduceMotion ? 0 : 0.2,
+        duration: reduceMotion ? 0 : 0.4,
+        ease: "easeOut",
+      }}
+    >
+      {children}
+    </motion.div>
   );
 }

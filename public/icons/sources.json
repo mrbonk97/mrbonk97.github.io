@@ -1,5 +1,12 @@
 [
   {
+    "file": "solidity.svg",
+    "source": "https://docs.soliditylang.org/en/latest/_images/solidity_logo.svg",
+    "creator": "Solidity",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "modification": "Fitted the viewBox to the original artwork bounds. Original paths, proportions and opacity retained."
+  },
+  {
     "file": "jetpackcompose.svg",
     "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/jetpackcompose/jetpackcompose-original.svg",
     "modification": "Tightened the inner viewBox to the original vector artwork bounds; preserve aspect ratio and center the 28px longest edge within a 32px canvas. Original paths and colors retained."
@@ -33,11 +40,6 @@
     "file": "cloudflarer2.svg",
     "source": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/production/src/icons/r2.svg",
     "modification": "Tightened the inner viewBox to the original vector artwork bounds; preserve aspect ratio and center the 28px longest edge within a 32px canvas. Original paths and colors retained."
-  },
-  {
-    "file": "vercel.svg",
-    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg",
-    "modification": "Fit original artwork into a 28px area on a 32px canvas; set monochrome brand color where applicable."
   },
   {
     "file": "nexacro.svg",

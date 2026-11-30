@@ -12,6 +12,7 @@ interface Props {
   imgUrl: string;
   bgUrl?: string;
   index: number;
+  eager?: boolean;
 }
 
 const columnQueries = ["(min-width: 64rem)"];
@@ -30,7 +31,7 @@ function getColumnCount() {
   );
 }
 
-export function DevProjectList({ id, title, imgUrl, bgUrl, index }: Props) {
+export function DevProjectList({ id, title, imgUrl, bgUrl, index, eager = false }: Props) {
   const reduceMotion = useReducedMotion();
   const columns = useSyncExternalStore(
     subscribeToLayout,
@@ -56,21 +57,23 @@ export function DevProjectList({ id, title, imgUrl, bgUrl, index }: Props) {
             <Image
               src={bgUrl}
               alt=""
-              height={1024}
-              width={1024}
-              className="object-cover aspect-square rounded group-hover:scale-105 duration-500"
+              height={1080}
+              width={1080}
+              loading={eager ? "eager" : "lazy"}
+              className="h-auto w-full aspect-square rounded object-cover group-hover:scale-105 duration-500"
             />
           )}
           {imgUrl && (
             <Image
               src={imgUrl}
               alt=""
-              height={512}
-              width={512}
+              height={1080}
+              width={1080}
+              loading={eager ? "eager" : "lazy"}
               className={
                 bgUrl && imgUrl
                   ? "h-1/2 w-1/2 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl shadow-lg"
-                  : "object-cover aspect-square rounded group-hover:scale-105 duration-500"
+                  : "h-auto w-full aspect-square rounded object-cover group-hover:scale-105 duration-500"
               }
             />
           )}

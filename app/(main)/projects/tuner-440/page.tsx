@@ -8,9 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "기타튜너 Tuner440 | mrbonk97",
-  description:
-    "기타 튜닝과 박자 연습을 위한 안드로이드 앱 Tuner440의 튜너, 메트로놈과 설정 화면을 소개합니다.",
+  title: "기타튜너 Tuner440",
 };
 
 const screenshots = [

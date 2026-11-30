@@ -38,10 +38,11 @@ export function ProjectHeader({
         <Image
           src={project.bgUrl ?? project.imgUrl}
           alt=""
-          fill
-          sizes="(min-width: 768px) 736px, calc(100vw - 32px)"
+          width={1080}
+          height={1080}
           loading="eager"
-          className="object-cover"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
         />
         {project.bgUrl && (
           <Image
@@ -49,6 +50,7 @@ export function ProjectHeader({
             alt={`${project.title} 로고`}
             width={128}
             height={128}
+            loading="eager"
             className="relative h-32 w-32 rounded-2xl shadow-lg"
           />
         )}

@@ -10,9 +10,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "LiteDrive | mrbonk97",
-  description:
-    "경량 파일 공유 서비스 LiteDrive의 풀스택 개발 기록. Cloudflare Worker에서 파일 용량을 스트리밍으로 검사해 10MB 초과 시 업로드를 중단하고, 1회성 토큰으로 요청을 인증했습니다.",
+  title: "LiteDrive",
 };
 
 const screenshots = [
@@ -100,7 +98,6 @@ export default function Page() {
               <Image
                 src={uploadSequence}
                 alt="사용자가 앱 서버에서 토큰을 발급받아 파일과 함께 Worker에 전송하면, Worker가 토큰을 검증하고 R2에 스트리밍 저장한 뒤 DB에 결과를 기록하는 흐름"
-                sizes="(min-width: 768px) 702px, calc(100vw - 66px)"
                 className="h-auto w-full"
               />
             </div>

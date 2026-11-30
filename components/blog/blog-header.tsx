@@ -115,7 +115,7 @@ export default function BlogHeader() {
       ref={fieldRef}
       className="relative mt-4 p-8 h-64 overflow-hidden rounded bg-custom-200"
     >
-      <h1 className="relative z-10 text-2xl md:text-4xl font-bold tracking-wider text-custom-400">
+      <h1 className="relative z-10 text-2xl lg:text-4xl font-bold tracking-wider text-custom-400">
         블로그
       </h1>
 
@@ -144,9 +144,8 @@ export default function BlogHeader() {
         <Image
           src="/surreal-orange.png"
           alt="블로그 대표 이미지"
-          width={640}
-          height={640}
-          sizes="128px"
+          width={1080}
+          height={1080}
           preload
           draggable={false}
           className="h-32 w-32 select-none object-contain drop-shadow-2xl"

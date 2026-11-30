@@ -2,6 +2,7 @@
 
 import Matter from "matter-js";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCurtainNavigation } from "@/components/curtain-navigation";
 import { useEffect, useRef } from "react";
 import { BASIC_SHAPES, FALLING_SHAPES, SHAPE_COUNT } from "@/constants/falling-shapes";
@@ -24,6 +25,11 @@ type BoundMouse = Matter.Mouse & {
 export function FallingShapes() {
   const containerRef = useRef<HTMLDivElement>(null);
   const navigate = useCurtainNavigation();
+  const router = useRouter();
+
+  useEffect(() => {
+    router.prefetch("/projects");
+  }, [router]);
 
   useEffect(() => {
     const container = containerRef.current;

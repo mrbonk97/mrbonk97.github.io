@@ -5,7 +5,7 @@ import { OpenSourceContribution } from "@/components/about-me/open-source-contri
 import { OtherLinks } from "@/components/about-me/other-links";
 
 export const metadata: Metadata = {
-  title: "소개 | 포트폴리오",
+  title: "소개",
 };
 
 export default function Page() {
@@ -13,10 +13,12 @@ export default function Page() {
     <main className="p-4 lg:p-8 pt-20 lg:pt-24 mx-auto max-w-3xl">
       <header>
         <Image
-          src="/images/about-me/me.jpg"
+          src="/about-me/me.jpg"
           alt="프로필 이미지"
           width={1920}
           height={1080}
+          loading="eager"
+          fetchPriority="high"
           className="h-64 lg:h-auto w-full lg:aspect-video rounded object-cover bg-secondary"
         />
         <h1 className="mt-8 text-2xl lg:text-4xl font-bold leading-snug">

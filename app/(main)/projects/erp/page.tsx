@@ -8,9 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "한국수력원자력 ERP 고도화 프로젝트 | mrbonk97",
-  description:
-    "한국수력원자력 ERP 고도화 프로젝트에서 BSC 성과지표 관리와 전자공청회 시스템을 개발하고, 설문 상태 30개 조합의 권한을 SQL 기반으로 일관되게 처리했습니다.",
+  title: "한국수력원자력 ERP 고도화 프로젝트",
 };
 
 export default function Page() {

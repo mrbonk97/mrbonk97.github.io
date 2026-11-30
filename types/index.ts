@@ -1,11 +1,3 @@
-export type Article = {
-  id: string;
-  title: string;
-  summary: string;
-  imgUrl: string;
-  tag: string;
-};
-
 export type DevProject = {
   id: string;
   title: string;

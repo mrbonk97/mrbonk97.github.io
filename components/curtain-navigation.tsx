@@ -13,7 +13,6 @@ import {
 import { Curtain } from "./curtain";
 
 const CurtainNavigationContext = createContext<((href: string) => void) | null>(null);
-const PageRevealContext = createContext<(() => Promise<void>) | null>(null);
 
 type Navigation = {
   from: string;
@@ -54,17 +53,9 @@ export function CurtainNavigation({ children }: { children: ReactNode }) {
   const coverRef = useRef<HTMLDivElement>(null);
   const navigationRef = useRef<Navigation | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const revealRef = useRef<{ promise: Promise<void>; resolve: () => void } | null>(null);
-  const waitForReveal = useCallback(async () => {
-    // Child effects run first; let the initial curtain register its promise.
-    await Promise.resolve();
-    await revealRef.current?.promise;
-  }, []);
 
   const reset = useCallback(() => {
     navigationRef.current = null;
-    revealRef.current?.resolve();
-    revealRef.current = null;
     if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
     timeoutRef.current = null;
     const cover = coverRef.current;
@@ -87,9 +78,6 @@ export function CurtainNavigation({ children }: { children: ReactNode }) {
 
     const navigation: Navigation = { from: pathname, phase: "covering" };
     navigationRef.current = navigation;
-    let resolveReveal!: () => void;
-    const promise = new Promise<void>((resolve) => { resolveReveal = resolve; });
-    revealRef.current = { promise, resolve: resolveReveal };
     cover.style.pointerEvents = "auto";
     router.prefetch(href);
     // A failed or interrupted route load must not leave the screen covered.
@@ -123,9 +111,6 @@ export function CurtainNavigation({ children }: { children: ReactNode }) {
     // Direct loads start covered in the server HTML, before hydration.
     const navigation: Navigation = { from: "", phase: "revealing" };
     navigationRef.current = navigation;
-    let resolveReveal!: () => void;
-    const promise = new Promise<void>((resolve) => { resolveReveal = resolve; });
-    revealRef.current = { promise, resolve: resolveReveal };
     cover.style.pointerEvents = "auto";
     timeoutRef.current = setTimeout(reset, 10000);
     void moveColumns(cover, 0, 100).finally(() => {
@@ -137,9 +122,7 @@ export function CurtainNavigation({ children }: { children: ReactNode }) {
 
   return (
     <CurtainNavigationContext.Provider value={navigate}>
-      <PageRevealContext.Provider value={waitForReveal}>
-        {children}
-      </PageRevealContext.Provider>
+      {children}
       <Curtain ref={coverRef} overlay initiallyCovered={initiallyCovered} />
     </CurtainNavigationContext.Provider>
   );
@@ -149,10 +132,4 @@ export function useCurtainNavigation() {
   const navigate = useContext(CurtainNavigationContext);
   if (!navigate) throw new Error("useCurtainNavigation requires CurtainNavigation");
   return navigate;
-}
-
-export function usePageReveal() {
-  const waitForReveal = useContext(PageRevealContext);
-  if (!waitForReveal) throw new Error("usePageReveal requires CurtainNavigation");
-  return waitForReveal;
 }

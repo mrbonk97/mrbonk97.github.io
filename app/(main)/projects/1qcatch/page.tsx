@@ -1,4 +1,4 @@
-import { Code } from "@/components/Code";
+import { Code } from "@/components/code";
 import { ProjectHeader } from "@/components/projects/project-header";
 import { ArticleSection } from "@/components/article/article-section";
 import { MailPerformance } from "@/components/projects/mail-performance";
@@ -10,9 +10,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "악성메일 모의훈련 솔루션 | mrbonk97",
-  description:
-    "악성메일 모의훈련 솔루션의 프론트엔드 전담 개발 기록. 15,000명 목록에서 체크박스 INP를 5,464ms에서 176ms로 약 96.8% 단축하고, 브라우저 검색과 텍스트 복사 기능을 유지했습니다.",
+  title: "악성메일 모의훈련 솔루션",
 };
 
 const measurements = [
